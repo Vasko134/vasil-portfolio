@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Портфолио на Васил" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <title>Портфолио на Васил — Контакти</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="Към началната страница">
+        <span class="logo-mark">∎</span> Портфолио на Васил
+      </a>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html" class="btn nav-btn " data-ripple>Начало</a></li>
+          <li><a href="about.html" class="btn nav-btn " data-ripple>За мен</a></li>
+          <li><a href="education.html" class="btn nav-btn " data-ripple>Образование и опит</a></li>
+          <li><a href="projects.html" class="btn nav-btn " data-ripple>Проекти</a></li>
+          <li><a href="contact.html" class="btn nav-btn active" data-ripple>Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main">
+
+<section class="container">
+  <h1>Контакти</h1>
+  <form class="contact-form" action="#" method="post" onsubmit="alert('Благодаря! Формата е примерна.'); return false;">
+    <div class="form-grid">
+      <label>Име
+        <input type="text" name="name" required placeholder="Вашето име">
+      </label>
+      <label>Имейл
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>Тема
+        <input type="text" name="subject" required placeholder="Относно...">
+      </label>
+      <label class="full">Съобщение
+        <textarea name="message" rows="5" required placeholder="Вашето съобщение"></textarea>
+      </label>
+    </div>
+    <label class="terms"><input type="checkbox" required> Съгласен/на съм с условията</label>
+    <button class="btn primary" type="submit" data-ripple>Изпрати</button>
+  </form>
+</section>
+
+<section class="container">
+  <h2>Карта</h2>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2934.112016771051!2d23.32186761546384!3d42.69770897916462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40aa857afaa3a5a7%3A0xe3f4e5d7b2d3b7b0!2z0KHQvtGE0L7RgNC-0LLQsCDQodC-0YjQvtC-0LLQuNGC0YPRgNCw!5e0!3m2!1sbg!2sbg!4v1716900000000"
+      width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Портфолио на Васил. Всички права запазени.</p>
+      <div class="socials">
+        <a href="https://www.facebook.com/vasil.valchinkov/" target="_blank" rel="noopener" aria-label="Facebook" class="icon-link">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5.02 3.66 9.18 8.45 9.96v-7.04H7.99v-2.92h2.32V9.83c0-2.3 1.37-3.57 3.47-3.57.99 0 2.02.18 2.02.18v2.22h-1.14c-1.12 0-1.47.7-1.47 1.42v1.71h2.5l-.4 2.92h-2.1v7.04c4.79-.78 8.45-4.94 8.45-9.96Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/vasko_valchinkov_07/" target="_blank" rel="noopener" aria-label="Instagram" class="icon-link">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a5.5 5.5 0 1 1 0 11.001 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7.001 3.5 3.5 0 0 0 0-7ZM18 6.25a1.25 1.25 0 1 1 0 2.501 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Ripple effect for buttons
+    (function(){
+      const addRipple = (e) => {
+        const target = e.currentTarget;
+        const rect = target.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        target.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 500);
+      };
+      document.querySelectorAll('[data-ripple]').forEach(el => el.addEventListener('click', addRipple));
+    })();
+  </script>
+</body>
+</html>
